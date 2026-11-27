@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eStamp Admin · Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --olive: #CBE2C8;
+      --olive-ink: #111111;
+      --olive-hover: #B9D6B5;
+      --lime: #E8FD9D;
+      --lime-hover: #DCF77E;
+      --lime-ink: #111111;
+      --violet: #D6DFEA;
+      --violet-soft: #E5ECF5;
+      --bg: #F4F5F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F8F9;
+      --surface-muted: #EFEFEF;
+      --hold-bg: #EEEEEE;
+      --ink: #111111;
+      --ink-2: #6B7280;
+      --ink-3: #9CA3AF;
+      --border: #E6E8EB;
+      --border-soft: rgba(17, 17, 17, 0.06);
+      --green: #15803D;
+      --green-pill: #6EC067;
+      --green-bg: #DCFCE7;
+      --red: #DC2626;
+      --red-badge: #EF4444;
+      --red-bg: #FEE2E2;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --bubble-self: #E5ECF5;
+      --bubble-other: #F3F4F6;
+      --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 17, 17, 0.08);
+      --shadow-lg: 0 24px 48px rgba(17, 17, 17, 0.14);
+      --rail-w: 74px;
+      --right-w: 312px;
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --t-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --olive: #1F2B1E;
+      --olive-ink: #CBE2C8;
+      --olive-hover: #293928;
+      --lime: #DDF48D;
+      --lime-hover: #D2EE72;
+      --lime-ink: #111111;
+      --violet: #232B36;
+      --violet-soft: #2A3441;
+      --bg: #111312;
+      --surface: #1A1D1B;
+      --surface-soft: #222623;
+      --surface-muted: #2A2F2B;
+      --hold-bg: #262A27;
+      --ink: #F3F4F6;
+      --ink-2: #9CA3AF;
+      --ink-3: #6B7280;
+      --border: #2B302C;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --green: #86EFAC;
+      --green-pill: #4ADE80;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --red: #FCA5A5;
+      --red-badge: #EF4444;
+      --red-bg: rgba(239, 68, 68, 0.20);
+      --amber: #FCD34D;
+      --amber-bg: rgba(245, 158, 11, 0.18);
+      --bubble-self: #252E3A;
+      --bubble-other: #222623;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.60);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "zero" 0;
+      -webkit-font-smoothing: antialiased;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "zero" 0;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ---------------- Fixed Left Olive Rail ---------------- */
+    .left-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--rail-w);
+      background: var(--olive);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 18px;
+      z-index: 60;
+      border-right: 1px solid var(--border-soft);
+      transition: background 180ms ease;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: #111111;
+      color: #E8FD9D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.04em;
+      box-shadow: 0 6px 16px rgba(17, 17, 17, 0.16);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .brand-mark {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .rail-nav::-webkit-scrollbar { display: none; }
+
+    .rail-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--olive-ink);
+      transition: transform var(--t-fast), background var(--t-fast), color var(--t-fast);
+      flex-shrink: 0;
+    }
+
+    .rail-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .rail-btn:hover {
+      background: var(--olive-hover);
+      transform: translateY(-1px);
+    }
+
+    .rail-btn.active {
+      background: #111111;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(17, 17, 17, 0.22);
+    }
+
+    [data-theme="dark"] .rail-btn.active {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .rail-badge {
+      position: absolute;
+      top: -2px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--red-badge);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--olive);
+      line-height: 1;
+    }
+
+    .rail-tooltip {
+      position: absolute;
+      left: 58px;
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity var(--t-fast), transform var(--t-fast);
+      z-index: 80;
+    }
+
+    .rail-btn:hover .rail-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ---------------- Fixed Right Sidebar ---------------- */
+    .right-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--right-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 20px 18px;
+      overflow-y: auto;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .profile-card {
+      background: var(--violet);
+      border-radius: var(--radius-xl);
+      padding: 20px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .avatar-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .avatar-circle {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .avatar-circle svg {
+      width: 34px;
+      height: 34px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+    }
+
+    .profile-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .profile-role {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--t-fast), background var(--t-fast);
+    }
+
+    .icon-circle-btn:hover {
+      transform: translateY(-1px);
+      background: var(--lime);
+      color: var(--lime-ink);
+    }
+
+    .icon-circle-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .panel-helper {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .lime-cta-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--t-fast), transform var(--t-fast);
+      box-shadow: 0 6px 16px rgba(232, 253, 157, 0.35);
+    }
+
+    .lime-cta-btn:hover {
+      background: var(--lime-hover);
+      transform: translateY(-1px);
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .feed-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feed-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feed-item.align-right {
+      align-items: flex-end;
+    }
+
+    .feed-item.align-left {
+      align-items: flex-start;
+    }
+
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    .feed-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .feed-bubble {
+      max-width: 92%;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink);
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .feed-item.align-left .feed-bubble {
+      background: var(--bubble-other);
+      border-bottom-left-radius: 5px;
+    }
+
+    .feed-item.align-right .feed-bubble {
+      background: var(--bubble-self);
+      border-bottom-right-radius: 5px;
+    }
+
+    /* ---------------- Main Center Workspace ---------------- */
+    .main-shell {
+      margin-left: var(--rail-w);
+      margin-right: var(--right-w);
+      min-height: 100vh;
+      padding: 20px 26px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      padding: 4px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .circle-action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--t-fast), background var(--t-fast);
+    }
+
+    .circle-action-btn:hover {
+      background: var(--lime);
+      color: var(--lime-ink);
+      transform: translateY(-1px);
+    }
+
+    .circle-action-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pill-chip {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-chip.lime {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: transparent;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-box {
+      width: 100%;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0 36px 0 16px;
+      font-size: 13px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .search-box:focus {
+      border-color: #111111;
+      box-shadow: 0 0 0 3px rgba(232, 253, 157, 0.55);
+    }
+
+    [data-theme="dark"] .search-box:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px rgba(221, 244, 141, 0.20);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-2);
+      pointer-events: none;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: min(440px, 88vw);
+      max-height: 410px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 10px;
+      z-index: 90;
+      display: none;
+    }
+
+    .search-dropdown.open {
+      display: block;
+      animation: dropIn 140ms ease;
+    }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sd-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      padding: 6px 10px 4px;
+    }
+
+    .sd-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background var(--t-fast);
+    }
+
+    .sd-item:hover {
+      background: var(--surface-soft);
+    }
+
+    .sd-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sd-sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    .sd-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    /* ---------------- Dashboard 2x2 Grid ---------------- */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .head-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+    }
+
+    .pill-tab {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: background var(--t-fast), color var(--t-fast);
+    }
+
+    .pill-tab.active {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .pill-tab.active {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .see-all-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background var(--t-fast);
+    }
+
+    .see-all-btn:hover {
+      background: var(--lime);
+      color: #111111;
+      border-color: transparent;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* ---------------- Capsule Task/Order Rows ---------------- */
+    .order-capsule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-pill);
+      transition: transform var(--t-fast);
+      min-width: 0;
+    }
+
+    .order-capsule:hover {
+      transform: translateY(-1px);
+    }
+
+    .cap-lime { background: var(--lime); color: #111111; }
+    .cap-olive { background: var(--olive); color: var(--olive-ink); }
+    .cap-violet { background: var(--violet); color: var(--ink); }
+    .cap-hold { background: var(--hold-bg); color: var(--ink); }
+    .cap-red { background: var(--red-bg); color: var(--red); }
+
+    .cap-id-pill {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .cap-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cap-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cap-sub {
+      font-size: 11px;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cap-amount {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 0 4px;
+    }
+
+    .cap-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-pill-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      color: #111111;
+      font-size: 11px;
+      font-weight: 600;
+      transition: background var(--t-fast), transform var(--t-fast);
+    }
+
+    [data-theme="dark"] .cap-hold .mini-pill-btn,
+    [data-theme="dark"] .cap-violet .mini-pill-btn,
+    [data-theme="dark"] .cap-olive .mini-pill-btn,
+    [data-theme="dark"] .cap-red .mini-pill-btn {
+      background: rgba(17, 19, 18, 0.75);
+      color: #F3F4F6;
+    }
+
+    .mini-pill-btn:hover {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    .mini-pill-btn.danger:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    /* ---------------- Stamping Progress Bar Chart ---------------- */
+    .black-plus-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--t-fast);
+    }
+
+    [data-theme="dark"] .black-plus-btn {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .black-plus-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .progress-big {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .black-pill-stat {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .black-pill-stat {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .bar-chart-area {
+      display: grid;
+      grid-template-columns: 28px repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 185px;
+      padding-top: 12px;
+    }
+
+    .y-axis {
+      height: 150px;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--ink-3);
+      padding-bottom: 2px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 28px;
+      height: 148px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--violet);
+      transition: height 280ms ease;
+    }
+
+    .bar-fill.peak {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--lime),
+        var(--lime) 5px,
+        var(--violet) 5px,
+        var(--violet) 9px
+      );
+    }
+
+    .bar-day {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* ---------------- Bottom-Left Overview Vertical Pill KPI Cards ---------------- */
+    .overview-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: end;
+      min-height: 260px;
+      padding-top: 8px;
+    }
+
+    .kpi-vbar {
+      border-radius: 26px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--t-fast);
+    }
+
+    .kpi-vbar:hover {
+      transform: translateY(-3px);
+    }
+
+    .kpi-vbar.lime {
+      background: var(--lime);
+      color: #111111;
+      border-color: transparent;
+    }
+
+    .kpi-vbar.white {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .kpi-vbar.h1 { height: 222px; }
+    .kpi-vbar.h2 { height: 204px; }
+    .kpi-vbar.h3 { height: 256px; }
+    .kpi-vbar.h4 { height: 178px; }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .kpi-arrow {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .kpi-num {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .kpi-num.sm {
+      font-size: 19px;
+    }
+
+    .kpi-foot {
+      font-size: 11px;
+      opacity: 0.72;
+      margin-top: 4px;
+    }
+
+    /* ---------------- Bottom-Right Active Users & Lime Banner ---------------- */
+    .user-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .user-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--violet);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-avatar svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-sub {
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .status-pill-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform var(--t-fast);
+    }
+
+    .status-pill-btn:hover { transform: scale(1.03); }
+
+    .status-pill-btn.active-tag {
+      background: var(--green-pill);
+      color: #FFFFFF;
+    }
+
+    .status-pill-btn.lime-tag {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .lime-banner {
+      margin-top: auto;
+      background: var(--lime);
+      color: #111111;
+      border-radius: var(--radius-pill);
+      padding: 10px 10px 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lime-banner-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .banner-go-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #111111;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      transition: transform var(--t-fast);
+    }
+
+    .banner-go-btn:hover {
+      transform: translateX(2px);
+    }
+
+    /* ---------------- Full Sub-Views & Paginated Tables ---------------- */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 180ms ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .view-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 13px 12px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-lime { background: var(--lime); color: #111111; }
+    .b-olive { background: var(--olive); color: var(--olive-ink); }
+    .b-violet { background: var(--violet); color: var(--ink); }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-hold { background: var(--hold-bg); color: var(--ink-2); }
+
+    .tbl-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      transition: all var(--t-fast);
+    }
+
+    .btn-sm:hover {
+      background: var(--lime);
+      color: #111111;
+      border-color: transparent;
+    }
+
+    .btn-sm.primary {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    [data-theme="dark"] .btn-sm.primary {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .btn-sm.danger {
+      color: var(--red);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-sm.danger:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .page-info {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .page-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .page-btn.active {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    [data-theme="dark"] .page-btn.active {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* ---------------- Custom Pill Dropdown (Zero native <select>) ---------------- */
+    .custom-dd {
+      position: relative;
+      display: inline-block;
+      min-width: 170px;
+    }
+
+    .custom-dd.full {
+      width: 100%;
+    }
+
+    .custom-dd-trigger {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color var(--t-fast);
+    }
+
+    .custom-dd-trigger:hover {
+      border-color: var(--ink-2);
+    }
+
+    .custom-dd-menu {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      z-index: 120;
+      display: none;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .custom-dd.open .custom-dd-menu {
+      display: block;
+    }
+
+    .custom-dd-opt {
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .custom-dd-opt:hover {
+      background: var(--surface-soft);
+    }
+
+    .custom-dd-opt.selected {
+      background: var(--lime);
+      color: #111111;
+      font-weight: 700;
+    }
+
+    /* ---------------- Settings Grid ---------------- */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .input-pill {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-area {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 13px;
+      min-height: 92px;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* ---------------- Modals & 6-Step Tracker ---------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 150;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-card.narrow {
+      max-width: 480px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      align-self: flex-start;
+    }
+
+    .modal-tab-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .modal-tab-btn.active {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .modal-tab-btn.active {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .steps-track {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      padding: 12px 4px;
+      background: var(--surface-soft);
+      border-radius: 18px;
+    }
+
+    .step-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .step-node::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: calc(-50% + 16px);
+      right: calc(50% + 16px);
+      height: 2.5px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .step-node:first-child::before { display: none; }
+
+    .step-node.done::before,
+    .step-node.current::before {
+      background: var(--green-pill);
+    }
+
+    .step-num {
+      position: relative;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .step-node.done .step-num {
+      background: var(--olive);
+      border-color: var(--green-pill);
+      color: var(--olive-ink);
+    }
+
+    .step-node.current .step-num {
+      background: var(--lime);
+      border-color: #111111;
+      color: #111111;
+    }
+
+    .step-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 0 3px;
+      line-height: 1.25;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    /* ---------------- Toast Notification ---------------- */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      background: #111111;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: dropIn 160ms ease;
+    }
+
+    [data-theme="dark"] .toast-pill {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    @media (max-width: 1180px) {
+      .right-panel {
+        position: static;
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        margin-left: var(--rail-w);
+        width: calc(100% - var(--rail-w));
+      }
+      .main-shell {
+        margin-right: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .dash-grid, .settings-grid, .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .overview-bars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-vbar.h1, .kpi-vbar.h2, .kpi-vbar.h3, .kpi-vbar.h4 {
+        height: 165px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .left-rail {
+        width: 60px;
+      }
+      .main-shell, .right-panel {
+        margin-left: 60px;
+        width: calc(100% - 60px);
+        padding: 14px;
+      }
+      .search-wrap {
+        width: 100%;
+      }
+      .steps-track {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 12px;
+      }
+      .step-node::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Left Olive Navigation Rail -->
+  <aside class="left-rail" aria-label="Primary Navigation">
+    <button class="brand-mark" onclick="switchView('dashboard')" title="eStamp Analytics">e</button>
+
+    <nav class="rail-nav">
+      <button class="rail-btn active" data-view="dashboard" onclick="switchView('dashboard')" aria-label="Dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span class="rail-tooltip">Dashboard</span>
+      </button>
+
+      <button class="rail-btn" data-view="orders" onclick="switchView('orders')" aria-label="Orders">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        <span class="rail-badge" id="badge-orders">0</span>
+        <span class="rail-tooltip">All Orders</span>
+      </button>
+
+      <button class="rail-btn" data-view="incomplete" onclick="switchView('incomplete')" aria-label="Incomplete Payment">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="rail-badge" id="badge-incomplete">0</span>
+        <span class="rail-tooltip">Incomplete Pay</span>
+      </button>
+
+      <button class="rail-btn" data-view="users" onclick="switchView('users')" aria-label="Active Users">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="rail-tooltip">Active Users</span>
+      </button>
+
+      <button class="rail-btn" data-view="rates" onclick="switchView('rates')" aria-label="Duty & Rates">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span class="rail-tooltip">Duty & Rates</span>
+      </button>
+
+      <button class="rail-btn" data-view="invoices" onclick="switchView('invoices')" aria-label="e-Invoices">
+        <svg viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+        <span class="rail-tooltip">e-Invoices</span>
+      </button>
+
+      <button class="rail-btn" data-view="logs" onclick="switchView('logs')" aria-label="Activity Log">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="rail-tooltip">Activity Log</span>
+      </button>
+
+      <button class="rail-btn" data-view="settings" onclick="switchView('settings')" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span class="rail-tooltip">Settings</span>
+      </button>
+    </nav>
+
+    <div class="rail-bottom">
+      <button class="rail-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
+        <svg id="themeIconSun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span class="rail-tooltip">Dark / Light Theme</span>
+      </button>
+
+      <button class="rail-btn" onclick="openCustomerPortal()" aria-label="Customer Portal">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span class="rail-tooltip">Customer Portal</span>
+      </button>
+
+      <button class="rail-btn" onclick="showToast('Admin session locked cleanly.')" aria-label="Sign out">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span class="rail-tooltip">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main-shell">
+    <!-- Top Control Strip -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="circle-action-btn" onclick="runAutoCancelRule()" title="Run 24h Auto-Cancel Rule" aria-label="Run 24h Auto-Cancel Rule">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <div class="pill-chip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.4 4.4-5 8-5s6.4 1.6 8 5"/></svg>
+          <span>Ruzaini &middot; Super Admin</span>
+        </div>
+      </div>
+
+      <div class="top-bar-right">
+        <div class="pill-chip lime" id="currentViewBadge">Dashboard Overview</div>
+        <div class="search-wrap" id="globalSearchWrap">
+          <input type="text" id="globalSearchInput" class="search-box" placeholder="Search orders, users, invoices..." autocomplete="off" />
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="search-dropdown" id="globalSearchDropdown"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="dash-grid">
+        <!-- Top-Left: Active Orders -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">Active Orders</h2>
+            <div class="head-controls">
+              <div class="pill-tabs" id="dashFilterTabs">
+                <button class="pill-tab active" onclick="setDashFilter('all')">All</button>
+                <button class="pill-tab" onclick="setDashFilter('paid')">Paid</button>
+                <button class="pill-tab" onclick="setDashFilter('unpaid')">Unpaid</button>
+              </div>
+              <button class="see-all-btn" onclick="switchView('orders')">See All</button>
+            </div>
+          </div>
+          <div class="card-box" id="dashOrdersList"></div>
+        </div>
+
+        <!-- Top-Right: Stamping Progress -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">Stamping Progress</h2>
+            <div class="head-controls">
+              <span class="see-all-btn" style="cursor:default;">21 Nov - 27 Nov 2026</span>
+              <button class="black-plus-btn" onclick="openSimulateModal()" title="Simulate New Order">+</button>
+            </div>
+          </div>
+          <div class="card-box">
+            <div class="progress-top">
+              <div>
+                <div class="progress-label">Total paid revenue</div>
+                <div class="progress-big" id="dashPaidRevenue">RM 140.00</div>
+              </div>
+              <div class="black-pill-stat" id="dashPaidOrderCount">5 Orders &#8599;</div>
+            </div>
+            <div class="bar-chart-area" id="stampingBarChart"></div>
+          </div>
+        </div>
+
+        <!-- Bottom-Left: Overview Vertical KPI Bars -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">Overview</h2>
+            <button class="see-all-btn" onclick="switchView('rates')">Duty Rules</button>
+          </div>
+          <div class="overview-bars">
+            <div class="kpi-vbar lime h1" onclick="switchView('orders')">
+              <div class="kpi-top"><span>Orders</span><span class="kpi-arrow">&#8599;</span></div>
+              <div>
+                <div class="kpi-num" id="kpiTotalOrders">5</div>
+                <div class="kpi-foot">Total records</div>
+              </div>
+            </div>
+
+            <div class="kpi-vbar white h2" onclick="switchView('invoices')">
+              <div class="kpi-top"><span>Revenue</span><span class="kpi-arrow">&#8599;</span></div>
+              <div>
+                <div class="kpi-num sm" id="kpiRevenue">RM 140</div>
+                <div class="kpi-foot">Paid duty + fee</div>
+              </div>
+            </div>
+
+            <div class="kpi-vbar lime h3" onclick="switchView('users')">
+              <div class="kpi-top"><span>Active users</span><span class="kpi-arrow">&#8599;</span></div>
+              <div>
+                <div class="kpi-num" id="kpiActiveUsers">3</div>
+                <div class="kpi-foot">Portal accounts</div>
+              </div>
+            </div>
+
+            <div class="kpi-vbar white h4" onclick="switchView('incomplete')">
+              <div class="kpi-top"><span>Incomplete Pay</span><span class="kpi-arrow">&#8601;</span></div>
+              <div>
+                <div class="kpi-num" id="kpiIncompletePay">2</div>
+                <div class="kpi-foot">Awaiting / Closed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right: Active Users & CTA Banner -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">Active Users</h2>
+            <button class="see-all-btn" onclick="switchView('users')">See All</button>
+          </div>
+          <div class="card-box">
+            <div id="dashUsersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <div class="lime-banner">
+              <div class="lime-banner-text">1st-time unpaid auto-cancels after 24h; 2nd-time stays open.</div>
+              <button class="banner-go-btn" onclick="runAutoCancelRule()" title="Run Auto-Cancel Rule">&#8594;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ALL ORDERS -->
+    <section id="view-orders" class="view-section">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="section-title">All Stamping Orders</h2>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">Showing 4 records per page. Inspect details, mark incomplete docs, or delete records.</p>
+        </div>
+        <div class="head-controls">
+          <div class="custom-dd" id="ordersFilterDd"></div>
+          <button class="btn-sm primary" onclick="openSimulateModal()">+ Simulate Order</button>
+        </div>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Document</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+        <div class="pagination-bar" id="ordersPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: INCOMPLETE PAY -->
+    <section id="view-incomplete" class="view-section">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="section-title">Incomplete Payment Queue</h2>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">1st-time unpaid orders auto-cancel after 24h. Repeat customers remain Protected (Kept Open).</p>
+        </div>
+        <button class="btn-sm primary" onclick="runAutoCancelRule()">Run Auto-Cancel Rule</button>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Document</th>
+              <th>Rule Protection</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="incompleteTableBody"></tbody>
+        </table>
+        <div class="pagination-bar" id="incompletePagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ACTIVE USERS -->
+    <section id="view-users" class="view-section">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="section-title">Customer Portal Accounts</h2>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">Auto-created after 1st paid order. Manage temporary credentials or reset access.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Orders</th>
+              <th>Origin</th>
+              <th>Account State</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+        <div class="pagination-bar" id="usersPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: DUTY & RATES -->
+    <section id="view-rates" class="view-section">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="section-title">Stamp Duty &amp; Service Fee Schedule</h2>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">First Schedule Stamp Act 1949 brackets plus RM 20.00 portal processing fee.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Document Category</th>
+              <th>Stamp Duty</th>
+              <th>Service Fee</th>
+              <th>Total Charged</th>
+              <th>Calculation Mode</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ratesTableBody"></tbody>
+        </table>
+        <div class="pagination-bar" id="ratesPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: E-INVOICES -->
+    <section id="view-invoices" class="view-section">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="section-title">e-Invoices &amp; Adjudication Receipts</h2>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">Official LHDN adjudication numbers &amp; IRBM-compliant tax invoice tracking.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice No</th>
+              <th>Order Ref</th>
+              <th>Customer</th>
+              <th>Adjudication Ref</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="invoicesTableBody"></tbody>
+        </table>
+        <div class="pagination-bar" id="invoicesPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: ACTIVITY LOG -->
+    <section id="view-logs" class="view-section">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="section-title">Full Audit Activity Log</h2>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">Chronological feed of payment actions, order updates, and account triggers.</p>
+        </div>
+      </div>
+      <div class="card-box" id="fullLogsList"></div>
+      <div class="pagination-bar" id="logsPagination" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- VIEW 8: SETTINGS -->
+    <section id="view-settings" class="view-section">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="section-title">Portal &amp; Automation Settings</h2>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">Configure service fee, unpaid timeout window, and appearance preferences.</p>
+        </div>
+        <button class="btn-sm primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+      <div class="settings-grid">
+        <div class="card-box">
+          <h3 style="font-size:15px;font-weight:700;">Payment &amp; Unpaid Rule</h3>
+          <div class="field-group">
+            <label class="field-label">Service Fee (RM)</label>
+            <input type="text" id="settingServiceFee" class="input-pill" value="20.00" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">1st-Time Unpaid Auto-Cancel Window</label>
+            <div class="custom-dd full" id="autoCancelHoursDd"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Duty Calculation Engine</label>
+            <div class="custom-dd full" id="dutyModeDd"></div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3 style="font-size:15px;font-weight:700;">Admin Profile &amp; Appearance</h3>
+          <div class="field-group">
+            <label class="field-label">Display Name</label>
+            <input type="text" id="settingAdminName" class="input-pill" value="Ruzaini" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Workspace Organization</label>
+            <input type="text" id="settingOrgName" class="input-pill" value="Super Admin · Distro Empire" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Theme Appearance</label>
+            <button class="lime-cta-btn" type="button" onclick="toggleTheme()" id="settingsThemeBtn">Switch Dark / Light Mode</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Right Panel -->
+  <aside class="right-panel" aria-label="Profile & Activity Feed">
+    <div class="profile-card">
+      <div class="avatar-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.4 4.4-5 8-5s6.4 1.6 8 5"/></svg>
+      </div>
+      <div class="profile-name" id="rightAdminName">Ruzaini</div>
+      <div class="profile-role" id="rightAdminRole">Super Admin &middot; Distro Empire</div>
+      <div class="profile-actions">
+        <button class="icon-circle-btn" onclick="openSimulateModal()" title="Simulate Order" aria-label="Simulate Order">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="icon-circle-btn" onclick="openCustomerPortal()" title="Customer Portal" aria-label="Customer Portal">
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </button>
+        <button class="icon-circle-btn" onclick="switchView('settings')" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <p class="panel-helper">Simulate incoming customer submissions to test 1st-paid account creation and 24h auto-cancel enforcement.</p>
+
+    <button class="lime-cta-btn" onclick="openSimulateModal()">+ Simulate New Order</button>
+
+    <div class="feed-header">
+      <span class="feed-title">Activity Log</span>
+      <button class="see-all-btn" onclick="switchView('logs')">See All</button>
+    </div>
+
+    <div class="feed-list" id="rightActivityFeed"></div>
+  </aside>
+
+  <!-- Order Details Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge-pill b-lime" id="modalOrderBadge">#895</span>
+          <h3 style="font-size:19px;font-weight:800;margin-top:6px;" id="modalOrderTitle">Tenancy Agreement</h3>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-top:2px;" id="modalOrderSub">Customer details</p>
+        </div>
+        <button class="modal-close" onclick="closeOrderModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" data-tab="progress" onclick="switchModalTab('progress')">Progress &amp; Details</button>
+        <button class="modal-tab-btn" data-tab="document" onclick="switchModalTab('document')">Document &amp; Stamp</button>
+        <button class="modal-tab-btn" data-tab="note" onclick="switchModalTab('note')">Internal Note</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div id="tab-progress">
+        <div class="steps-track" id="modalStepsTrack"></div>
+        <div class="detail-grid" style="margin-top:14px;">
+          <div class="field-group">
+            <label class="field-label">Workflow Status</label>
+            <div class="custom-dd full" id="modalStatusDd"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">LHDN Adjudication Ref</label>
+            <input type="text" id="modalAdjInput" class="input-pill" placeholder="e.g. LHDN-2026-895012" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div id="tab-document" style="display:none;">
+        <div class="card-box" style="background:var(--surface-soft);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:14px;font-weight:700;" id="docPreviewName">agreement_signed.pdf</div>
+              <div style="font-size:12px;color:var(--ink-2);margin-top:2px;" id="docBreakdownText">Stamp Duty + RM 20.00 Service Fee</div>
+            </div>
+            <button class="btn-sm primary" onclick="showToast('Mock Stamp Certificate PDF generated for download.')">Download Stamp Cert</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:6px;">Verified uploaded instrument under First Schedule Stamp Act 1949. Ensure names, NRIC/SSM registration numbers, and execution dates match before completing stamping.</p>
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div id="tab-note" style="display:none;">
+        <div class="field-group">
+          <label class="field-label">Admin Handling Note / Missing Info Reason</label>
+          <textarea id="modalNoteInput" class="input-area" placeholder="Add verification remarks or document issue details..."></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border-soft);">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sm" id="modalMarkPaidBtn" onclick="modalMarkPaid()">Mark Paid</button>
+          <button class="btn-sm" onclick="modalFlagIncomplete()">Incomplete Doc</button>
+          <button class="btn-sm danger" onclick="modalDeleteOrder()">Delete</button>
+        </div>
+        <button class="btn-sm primary" onclick="saveOrderModal()">Update &amp; Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulate New Order Modal -->
+  <div class="modal-backdrop" id="simModal">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;">Simulate Customer Order</h3>
+          <p style="font-size:12px;color:var(--ink-2);margin-top:2px;">Test payment rules &amp; auto-account provisioning.</p>
+        </div>
+        <button class="modal-close" onclick="closeSimulateModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Customer Name</label>
+        <input type="text" id="simName" class="input-pill" value="Hana Sofea" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Customer Email</label>
+        <input type="email" id="simEmail" class="input-pill" value="hana.sofea@gmail.com" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Document Type</label>
+        <div class="custom-dd full" id="simDocDd"></div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="field-group">
+          <label class="field-label">Payment State</label>
+          <div class="custom-dd full" id="simPayDd"></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Customer History</label>
+          <div class="custom-dd full" id="simRepeatDd"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;">
+        <button class="btn-sm" onclick="closeSimulateModal()">Cancel</button>
+        <button class="btn-sm primary" onclick="submitSimulatedOrder()">Create Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+    const PAGE_SIZE = 4;
+
+    const STATUS_STEPS = [
+      'Order Created',
+      'Payment Verified',
+      'Doc Reviewed',
+      'Sent to LHDN',
+      'Completed',
+      'Incomplete Document'
+    ];
+
+    const ALL_STATUSES = [
+      'New',
+      'Sent to LHDN',
+      'Completed',
+      'Awaiting Payment',
+      'Incomplete Document',
+      'Auto-Cancelled'
+    ];
+
+    const state = {
+      theme: localStorage.getItem('estamp_analytics_theme') || 'light',
+      view: 'dashboard',
+      dashFilter: 'all',
+      ordersFilter: 'all',
+      pages: { orders: 1, incomplete: 1, users: 1, rates: 1, invoices: 1, logs: 1 },
+      selectedOrderId: null,
+      modalTab: 'progress',
+      modalStatusValue: 'New',
+      simDocValue: 'Tenancy Agreement (RM 80.00)',
+      simPayValue: 'paid',
+      simRepeatValue: 'first',
+      settings: {
+        serviceFee: '20.00',
+        autoCancelHours: '24 Hours (1st-time unpaid)',
+        dutyMode: 'First Schedule Stamp Act 1949',
+        adminName: 'Ruzaini',
+        orgName: 'Super Admin · Distro Empire'
+      },
+      orders: [
+        { id: 895, customer: 'naqibimannn', email: 'naqibimannn@gmail.com', doc: 'Tenancy Agreement', duty: 60, fee: 20, total: 80, paid: true, repeat: true, status: 'New', adjNo: 'Pending LHDN', file: 'tenancy_bangsar.pdf', note: 'Repeat customer verified.' },
+        { id: 894, customer: 'Siti Nurhaliza', email: 'siti.nur@company.my', doc: 'Service Agreement', duty: 10, fee: 20, total: 30, paid: true, repeat: false, status: 'Sent to LHDN', adjNo: 'LHDN-2026-894110', file: 'service_retainer.pdf', note: 'Submitted to LHDN STAMPS portal.' },
+        { id: 893, customer: 'naqibimannn', email: 'naqibimannn@gmail.com', doc: 'NDA Agreement', duty: 10, fee: 20, total: 30, paid: false, repeat: true, status: 'Awaiting Payment', adjNo: 'Not Issued', file: 'nda_vendor.pdf', note: '2nd unpaid order kept open.' },
+        { id: 892, customer: 'Farid Kamil', email: 'farid.k@gmail.com', doc: 'Loan Agreement', duty: 35, fee: 20, total: 55, paid: false, repeat: false, status: 'Auto-Cancelled', adjNo: 'Cancelled', file: 'loan_personal.pdf', note: 'Auto-cancelled under 24h 1st-time unpaid rule.' },
+        { id: 891, customer: 'Amira Othman', email: 'amira.o@studio.my', doc: 'General Agreement', duty: 10, fee: 20, total: 30, paid: true, repeat: false, status: 'Completed', adjNo: 'LHDN-2026-891004', file: 'general_supply.pdf', note: 'Stamp certificate issued.' }
+      ],
+      users: [
+        { id: 1, name: 'naqibimannn', email: 'naqibimannn@gmail.com', ordersCount: 2, origin: '1st Paid Auto-Created', active: true, tempPass: 'EST-8950' },
+        { id: 2, name: 'Siti Nurhaliza', email: 'siti.nur@company.my', ordersCount: 1, origin: '1st Paid Auto-Created', active: true, tempPass: 'EST-8942' },
+        { id: 3, name: 'Amira Othman', email: 'amira.o@studio.my', ordersCount: 1, origin: '1st Paid Auto-Created', active: true, tempPass: 'EST-8918' },
+        { id: 4, name: 'Daniel Hakim', email: 'daniel.h@ventures.my', ordersCount: 3, origin: 'Verified Portal User', active: true, tempPass: 'EST-7721' },
+        { id: 5, name: 'Nurul Izzah', email: 'nurul.izzah@legal.my', ordersCount: 2, origin: 'Verified Portal User', active: false, tempPass: 'Reset Pending' }
+      ],
+      rates: [
+        { id: 'R1', doc: 'Tenancy Agreement', duty: 60, fee: 20, mode: 'RM 1–RM 4 per RM 250 annual rent' },
+        { id: 'R2', doc: 'Service Agreement', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' },
+        { id: 'R3', doc: 'NDA Agreement', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' },
+        { id: 'R4', doc: 'Loan Agreement', duty: 35, fee: 20, mode: '0.5% Ad Valorem bracket' },
+        { id: 'R5', doc: 'General Agreement', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' },
+        { id: 'R6', doc: 'Employment Contract', duty: 10, fee: 20, mode: 'Fixed First Schedule RM 10' }
+      ],
+      logs: [
+        { id: 'L1', actor: 'Ruzaini', time: '09:42 am', side: 'left', text: 'Reviewed Order #895 (Tenancy Agreement, RM 80.00) from naqibimannn.' },
+        { id: 'L2', actor: 'System', time: '09:30 am', side: 'right', text: 'Order #894 submitted to LHDN STAMPS under Ref LHDN-2026-894110.' },
+        { id: 'L3', actor: 'Rule Engine', time: '08:55 am', side: 'left', text: 'Order #893 held as Protected (Kept Open) because naqibimannn holds an active account.' },
+        { id: 'L4', actor: 'Rule Engine', time: '08:12 am', side: 'right', text: 'Order #892 auto-cancelled after 24h window (1st-time unpaid order).' },
+        { id: 'L5', actor: 'Ruzaini', time: 'Yesterday', side: 'left', text: 'Issued Stamp Certificate LHDN-2026-891004 for Amira Othman.' }
+      ],
+      weeklyProgress: [
+        { day: 'Mn', h: 2.3, peak: false },
+        { day: 'Tu', h: 3.1, peak: false },
+        { day: 'Wed', h: 4.1, peak: false },
+        { day: 'Thu', h: 5.5, peak: true },
+        { day: 'Fri', h: 3.6, peak: false },
+        { day: 'Sat', h: 2.1, peak: false },
+        { day: 'Sun', h: 1.9, peak: false }
+      ]
+    };
+
+    /* ---------------- Theme Management ---------------- */
+    function applyTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('estamp_analytics_theme', t);
+      const sun = document.getElementById('themeIconSun');
+      const moon = document.getElementById('themeIconMoon');
+      if (t === 'dark') {
+        sun.style.display = 'block';
+        moon.style.display = 'none';
+      } else {
+        sun.style.display = 'none';
+        moon.style.display = 'block';
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      showToast(state.theme === 'dark' ? 'Dark theme enabled' : 'Light theme enabled');
+    }
+
+    /* ---------------- Helpers ---------------- */
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function showToast(msg) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'toast-pill';
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function logActivity(actor, text) {
+      const now = new Date();
+      const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }).toLowerCase();
+      const side = state.logs.length % 2 === 0 ? 'left' : 'right';
+      state.logs.unshift({ id: 'L' + Date.now(), actor, time, side, text });
+    }
+
+    function capsuleClassForStatus(status) {
+      if (status === 'New') return 'cap-lime';
+      if (status === 'Completed') return 'cap-olive';
+      if (status === 'Sent to LHDN') return 'cap-violet';
+      if (status === 'Awaiting Payment') return 'cap-hold';
+      return 'cap-red';
+    }
+
+    function badgeClassForStatus(status) {
+      if (status === 'New') return 'b-lime';
+      if (status === 'Completed') return 'b-green';
+      if (status === 'Sent to LHDN') return 'b-violet';
+      if (status === 'Awaiting Payment') return 'b-amber';
+      if (status === 'Incomplete Document' || status === 'Auto-Cancelled') return 'b-red';
+      return 'b-hold';
+    }
+
+    /* ---------------- Custom Dropdown Engine ---------------- */
+    function renderCustomDropdown(containerId, options, selectedValue, onSelect) {
+      const host = document.getElementById(containerId);
+      if (!host) return;
+      const activeOpt = options.find(o => o.value === selectedValue) || options[0];
+      host.classList.add('custom-dd');
+      host.innerHTML = `
+        <button type="button" class="custom-dd-trigger">
+          <span>${escapeHtml(activeOpt.label)}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="custom-dd-menu">
+          ${options.map(opt => `
+            <button type="button" class="custom-dd-opt ${opt.value === selectedValue ? 'selected' : ''}" data-val="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</button>
+          `).join('')}
+        </div>
+      `;
+
+      const trigger = host.querySelector('.custom-dd-trigger');
+      trigger.onclick = e => {
+        e.stopPropagation();
+        document.querySelectorAll('.custom-dd.open').forEach(dd => { if (dd !== host) dd.classList.remove('open'); });
+        host.classList.toggle('open');
+      };
+
+      host.querySelectorAll('.custom-dd-opt').forEach(btn => {
+        btn.onclick = e => {
+          e.stopPropagation();
+          host.classList.remove('open');
+          onSelect(btn.getAttribute('data-val'));
+        };
+      });
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.custom-dd.open').forEach(dd => dd.classList.remove('open'));
+      document.getElementById('globalSearchDropdown').classList.remove('open');
+    });
+
+    /* ---------------- View Navigation ---------------- */
+    const VIEW_TITLES = {
+      dashboard: 'Dashboard Overview',
+      orders: 'All Stamping Orders',
+      incomplete: 'Incomplete Payment Queue',
+      users: 'Active Users',
+      rates: 'Duty & Service Rates',
+      invoices: 'e-Invoices & Receipts',
+      logs: 'Audit Activity Log',
+      settings: 'Workspace Settings'
+    };
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.rail-btn[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+      });
+
+      document.getElementById('currentViewBadge').textContent = VIEW_TITLES[viewName] || 'Dashboard';
+      renderAll();
+    }
+
+    /* ---------------- Pagination Helper ---------------- */
+    function renderPagination(containerId, totalItems, currentPage, onPageChange) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+      const safePage = Math.min(Math.max(1, currentPage), totalPages);
+      const start = totalItems === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
+      const end = Math.min(totalItems, safePage * PAGE_SIZE);
+
+      let pageBtns = '';
+      for (let p = 1; p <= totalPages; p++) {
+        pageBtns += `<button class="page-btn ${p === safePage ? 'active' : ''}" data-p="${p}">${p}</button>`;
+      }
+
+      container.innerHTML = `
+        <div class="page-info">Showing ${start}&ndash;${end} of ${totalItems}</div>
+        <div class="page-btns">
+          <button class="page-btn" ${safePage <= 1 ? 'disabled' : ''} data-p="${safePage - 1}">Prev</button>
+          ${pageBtns}
+          <button class="page-btn" ${safePage >= totalPages ? 'disabled' : ''} data-p="${safePage + 1}">Next</button>
+        </div>
+      `;
+
+      container.querySelectorAll('.page-btn[data-p]').forEach(btn => {
+        btn.onclick = () => {
+          const nextP = Number(btn.getAttribute('data-p'));
+          if (!btn.disabled && nextP >= 1 && nextP <= totalPages) {
+            onPageChange(nextP);
+          }
+        };
+      });
+    }
+
+    /* ---------------- Render Dashboard ---------------- */
+    function setDashFilter(f) {
+      state.dashFilter = f;
+      const map = { all: 0, paid: 1, unpaid: 2 };
+      document.querySelectorAll('#dashFilterTabs .pill-tab').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === map[f]);
+      });
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const filtered = state.orders.filter(o => {
+        if (state.dashFilter === 'paid') return o.paid;
+        if (state.dashFilter === 'unpaid') return !o.paid;
+        return true;
+      }).slice(0, 4);
+
+      const listEl = document.getElementById('dashOrdersList');
+      listEl.innerHTML = filtered.length ? filtered.map(o => `
+        <div class="order-capsule ${capsuleClassForStatus(o.status)}">
+          <span class="cap-id-pill">#${o.id}</span>
+          <div class="cap-main">
+            <div class="cap-title">${escapeHtml(o.doc)} &middot; ${escapeHtml(o.customer)}</div>
+            <div class="cap-sub">${escapeHtml(o.status)} &middot; ${o.paid ? 'Paid' : 'Unpaid'}</div>
+          </div>
+          <span class="cap-amount">RM ${o.total.toFixed(2)}</span>
+          <div class="cap-actions">
+            <button class="mini-pill-btn" onclick="openOrderModal(${o.id})">Manage</button>
+            <button class="mini-pill-btn" onclick="flagOrderIncomplete(${o.id})">Incomplete</button>
+            <button class="mini-pill-btn danger" onclick="deleteOrder(${o.id})">Delete</button>
+          </div>
+        </div>
+      `).join('') : '<div style="text-align:center;padding:28px;color:var(--ink-2);font-size:13px;">No matching orders found.</div>';
+
+      // KPIs & Revenue
+      const paidOrders = state.orders.filter(o => o.paid);
+      const paidTotal = paidOrders.reduce((s, o) => s + o.total, 0);
+      const unpaidOrClosed = state.orders.filter(o => !o.paid || o.status === 'Incomplete Document').length;
+
+      document.getElementById('dashPaidRevenue').textContent = `RM ${paidTotal.toFixed(2)}`;
+      document.getElementById('dashPaidOrderCount').innerHTML = `${paidOrders.length} Orders &#8599;`;
+      document.getElementById('kpiTotalOrders').textContent = state.orders.length;
+      document.getElementById('kpiRevenue').textContent = `RM ${Math.round(paidTotal)}`;
+      document.getElementById('kpiActiveUsers').textContent = state.users.filter(u => u.active).length;
+      document.getElementById('kpiIncompletePay').textContent = unpaidOrClosed;
+
+      // Badges
+      document.getElementById('badge-orders').textContent = state.orders.length;
+      document.getElementById('badge-incomplete').textContent = state.orders.filter(o => !o.paid).length;
+
+      // Stamping Bar Chart
+      const chartEl = document.getElementById('stampingBarChart');
+      chartEl.innerHTML = `
+        <div class="y-axis">
+          <span>0h</span><span>1h</span><span>2h</span><span>3h</span><span>4h</span><span>5h</span><span>6h</span>
+        </div>
+        ${state.weeklyProgress.map(bar => {
+          const pct = Math.min(100, Math.round((bar.h / 6) * 100));
+          return `
+            <div class="bar-col">
+              <div class="bar-track">
+                <div class="bar-fill ${bar.peak ? 'peak' : ''}" style="height:${pct}%;"></div>
+              </div>
+              <span class="bar-day">${bar.day}</span>
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      // Active Users 3 latest
+      const dashUsersEl = document.getElementById('dashUsersList');
+      dashUsersEl.innerHTML = state.users.slice(0, 3).map(u => `
+        <div class="user-pill-row">
+          <div class="user-pill-left">
+            <div class="mini-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.4 4.4-5 8-5s6.4 1.6 8 5"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div class="user-name">${escapeHtml(u.name)}</div>
+              <div class="user-sub">${escapeHtml(u.origin)}</div>
+            </div>
+          </div>
+          <button class="status-pill-btn ${u.active ? 'active-tag' : 'lime-tag'}" onclick="resetTempPassword(${u.id})">
+            ${u.active ? 'Active' : 'Reset'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /* ---------------- Render Sub-Views ---------------- */
+    function renderOrdersTable() {
+      const filterOpts = [
+        { value: 'all', label: 'Filter: All Statuses' },
+        { value: 'paid', label: 'Filter: Paid Only' },
+        { value: 'unpaid', label: 'Filter: Unpaid Only' },
+        { value: 'Incomplete Document', label: 'Filter: Incomplete Doc' }
+      ];
+      renderCustomDropdown('ordersFilterDd', filterOpts, state.ordersFilter, val => {
+        state.ordersFilter = val;
+        state.pages.orders = 1;
+        renderOrdersTable();
+      });
+
+      const list = state.orders.filter(o => {
+        if (state.ordersFilter === 'paid') return o.paid;
+        if (state.ordersFilter === 'unpaid') return !o.paid;
+        if (state.ordersFilter === 'Incomplete Document') return o.status === 'Incomplete Document';
+        return true;
+      });
+
+      const p = Math.min(state.pages.orders, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.orders = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('ordersTableBody').innerHTML = slice.map(o => `
+        <tr>
+          <td><strong>#${o.id}</strong></td>
+          <td>
+            <div style="font-weight:600;">${escapeHtml(o.customer)}</div>
+            <div style="font-size:11.5px;color:var(--ink-2);">${escapeHtml(o.email)}</div>
+          </td>
+          <td>${escapeHtml(o.doc)}</td>
+          <td><strong>RM ${o.total.toFixed(2)}</strong></td>
+          <td><span class="badge-pill ${o.paid ? 'b-green' : 'b-amber'}">${o.paid ? 'Paid' : 'Unpaid'}</span></td>
+          <td><span class="badge-pill ${badgeClassForStatus(o.status)}">${escapeHtml(o.status)}</span></td>
+          <td>
+            <div class="tbl-actions">
+              <button class="btn-sm primary" onclick="openOrderModal(${o.id})">Manage</button>
+              <button class="btn-sm" onclick="flagOrderIncomplete(${o.id})">Incomplete Doc</button>
+              <button class="btn-sm danger" onclick="deleteOrder(${o.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--ink-2);">No orders match this filter.</td></tr>';
+
+      renderPagination('ordersPagination', list.length, p, nextP => {
+        state.pages.orders = nextP;
+        renderOrdersTable();
+      });
+    }
+
+    function renderIncompleteTable() {
+      const list = state.orders.filter(o => !o.paid || o.status === 'Auto-Cancelled');
+      const p = Math.min(state.pages.incomplete, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.incomplete = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('incompleteTableBody').innerHTML = slice.map(o => `
+        <tr>
+          <td><strong>#${o.id}</strong></td>
+          <td>${escapeHtml(o.customer)}</td>
+          <td>${escapeHtml(o.doc)} (RM ${o.total.toFixed(2)})</td>
+          <td><span class="badge-pill ${o.repeat ? 'b-lime' : 'b-hold'}">${o.repeat ? 'Protected (Kept Open)' : '1st-Time (24h Auto-Cancel)'}</span></td>
+          <td><span class="badge-pill ${badgeClassForStatus(o.status)}">${escapeHtml(o.status)}</span></td>
+          <td>
+            <div class="tbl-actions">
+              <button class="btn-sm" onclick="sendPaymentLink(${o.id})">Send Link</button>
+              ${o.status === 'Auto-Cancelled'
+                ? `<button class="btn-sm primary" onclick="restoreOrder(${o.id})">Restore</button>`
+                : `<button class="btn-sm primary" onclick="markOrderPaid(${o.id})">Mark Paid</button>`}
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--ink-2);">All incomplete payments resolved.</td></tr>';
+
+      renderPagination('incompletePagination', list.length, p, nextP => {
+        state.pages.incomplete = nextP;
+        renderIncompleteTable();
+      });
+    }
+
+    function renderUsersTable() {
+      const list = state.users;
+      const p = Math.min(state.pages.users, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.users = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('usersTableBody').innerHTML = slice.map(u => `
+        <tr>
+          <td><strong>${escapeHtml(u.name)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td>${u.ordersCount}</td>
+          <td>${escapeHtml(u.origin)}</td>
+          <td><span class="badge-pill ${u.active ? 'b-green' : 'b-amber'}">${u.active ? 'Active (' + escapeHtml(u.tempPass) + ')' : 'Pending Reset'}</span></td>
+          <td><button class="btn-sm primary" onclick="resetTempPassword(${u.id})">Reset Temp Password</button></td>
+        </tr>
+      `).join('');
+
+      renderPagination('usersPagination', list.length, p, nextP => {
+        state.pages.users = nextP;
+        renderUsersTable();
+      });
+    }
+
+    function renderRatesTable() {
+      const list = state.rates;
+      const p = Math.min(state.pages.rates, Math.max(1, Math.ceil(list.length / PAGE_SIZE)));
+      state.pages.rates = p;
+      const slice = list.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('ratesTableBody').innerHTML = slice.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.doc)}</strong></td>
+          <td>RM ${r.duty.toFixed(2)}</td>
+          <td>RM ${r.fee.toFixed(2)}</td>
+          <td><strong>RM ${(r.duty + r.fee).toFixed(2)}</strong></td>
+          <td style="color:var(--ink-2);">${escapeHtml(r.mode)}</td>
+          <td><button class="btn-sm" onclick="showToast('${escapeHtml(r.doc)} schedule verified cleanly.')">Verify Rate</button></td>
+        </tr>
+      `).join('');
+
+      renderPagination('ratesPagination', list.length, p, nextP => {
+        state.pages.rates = nextP;
+        renderRatesTable();
+      });
+    }
+
+    function renderInvoicesTable() {
+      const paidList = state.orders.filter(o => o.paid);
+      const p = Math.min(state.pages.invoices, Math.max(1, Math.ceil(paidList.length / PAGE_SIZE)));
+      state.pages.invoices = p;
+      const slice = paidList.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+
+      document.getElementById('invoicesTableBody').innerHTML = slice.map(o => `
+        <tr>
+          <td><strong>INV-2026-${o.id}</strong></td>
+          <td>#${o.id}</td>
+          <td>${escapeHtml(o.customer)}</td>
+          <td><span class="badge-pill b-violet">${escapeHtml(o.adjNo)}</span></td>
+          <td><strong>RM ${o.total.toFixed(2)}</strong></td>
+          <td><button class="btn-sm primary" onclick="showToast('Downloading e-Invoice INV-2026-${o.id}.pdf')">Download PDF</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--ink-2);">No paid invoices available.</td></tr>';
+
+      renderPagination('invoicesPagination', paidList.length, p, nextP => {
+        state.pages.invoices = nextP;
+        renderInvoicesTable();
+      });
+    }
+
+    function renderLogs() {
+      // Right panel feed (latest 4)
+      document.getElementById('rightActivityFeed').innerHTML = state.logs.slice(0, 4).map(l => `
+        <div class="feed-item align-${l.side}">
+          <div class="feed-meta">
+            <strong>${escapeHtml(l.actor)}</strong>
+            <span>${escapeHtml(l.time)}</span>
+          </div>
+          <div class="feed-bubble">${escapeHtml(l.text)}</div>
+        </div>
+      `).join('');
+
+      // Full logs view paginated
+      const p = Math.min(state.pages.logs, Math.max(1, Math.ceil(state.logs.length / PAGE_SIZE)));
+      state.pages.logs = p;
+      const slice = state.logs.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+      document.getElementById('fullLogsList').innerHTML = slice.map(l => `
+        <div class="feed-item align-${l.side}">
+          <div class="feed-meta">
+            <strong>${escapeHtml(l.actor)}</strong>
+            <span>${escapeHtml(l.time)}</span>
+          </div>
+          <div class="feed-bubble">${escapeHtml(l.text)}</div>
+        </div>
+      `).join('');
+
+      renderPagination('logsPagination', state.logs.length, p, nextP => {
+        state.pages.logs = nextP;
+        renderLogs();
+      });
+    }
+
+    function renderSettingsDropdowns() {
+      renderCustomDropdown('autoCancelHoursDd', [
+        { value: '24 Hours (1st-time unpaid)', label: '24 Hours (1st-time unpaid)' },
+        { value: '48 Hours (Extended grace)', label: '48 Hours (Extended grace)' },
+        { value: '12 Hours (Strict cutoff)', label: '12 Hours (Strict cutoff)' }
+      ], state.settings.autoCancelHours, v => {
+        state.settings.autoCancelHours = v;
+        renderSettingsDropdowns();
+      });
+
+      renderCustomDropdown('dutyModeDd', [
+        { value: 'First Schedule Stamp Act 1949', label: 'First Schedule Stamp Act 1949' },
+        { value: 'LHDN STAMPS Fixed Tier Mode', label: 'LHDN STAMPS Fixed Tier Mode' }
+      ], state.settings.dutyMode, v => {
+        state.settings.dutyMode = v;
+        renderSettingsDropdowns();
+      });
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderOrdersTable();
+      renderIncompleteTable();
+      renderUsersTable();
+      renderRatesTable();
+      renderInvoicesTable();
+      renderLogs();
+      renderSettingsDropdowns();
+      document.getElementById('rightAdminName').textContent = state.settings.adminName;
+      document.getElementById('rightAdminRole').textContent = state.settings.orgName;
+    }
+
+    /* ---------------- Actions & Business Rules ---------------- */
+    function runAutoCancelRule() {
+      let cancelledCount = 0;
+      let protectedCount = 0;
+      state.orders.forEach(o => {
+        if (!o.paid) {
+          if (!o.repeat && o.status !== 'Auto-Cancelled') {
+            o.status = 'Auto-Cancelled';
+            o.adjNo = 'Cancelled';
+            cancelledCount++;
+          } else if (o.repeat) {
+            protectedCount++;
+          }
+        }
+      });
+      logActivity('Rule Engine', `Auto-Cancel run: ${cancelledCount} 1st-time unpaid cancelled; ${protectedCount} repeat orders protected.`);
+      showToast(`Rule Complete: ${cancelledCount} cancelled, ${protectedCount} repeat kept open.`);
+      renderAll();
+    }
+
+    function markOrderPaid(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.paid = true;
+      if (order.status === 'Awaiting Payment' || order.status === 'Auto-Cancelled') {
+        order.status = 'New';
+      }
+      const existingUser = state.users.find(u => u.email.toLowerCase() === order.email.toLowerCase());
+      if (!existingUser) {
+        const pass = 'EST-' + Math.floor(1000 + Math.random() * 9000);
+        state.users.unshift({
+          id: Date.now(),
+          name: order.customer,
+          email: order.email,
+          ordersCount: 1,
+          origin: '1st Paid Auto-Created',
+          active: true,
+          tempPass: pass
+        });
+        logActivity('System', `Order #${order.id} paid. Auto-created portal account for ${order.customer} (${pass}).`);
+        showToast(`Order #${order.id} paid & account created (${pass}).`);
+      } else {
+        existingUser.ordersCount += 1;
+        logActivity('Ruzaini', `Marked Order #${order.id} as Paid for ${order.customer}.`);
+        showToast(`Order #${order.id} marked as Paid.`);
+      }
+      renderAll();
+    }
+
+    function flagOrderIncomplete(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = 'Incomplete Document';
+      logActivity('Ruzaini', `Flagged Order #${order.id} (${order.customer}) as Incomplete Document.`);
+      showToast(`Order #${order.id} flagged as Incomplete Document.`);
+      renderAll();
+    }
+
+    function deleteOrder(orderId) {
+      const idx = state.orders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+      const removed = state.orders.splice(idx, 1)[0];
+      logActivity('Ruzaini', `Deleted Order #${removed.id} (${removed.doc}).`);
+      showToast(`Order #${removed.id} deleted.`);
+      renderAll();
+    }
+
+    function sendPaymentLink(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      logActivity('Ruzaini', `Dispatched ToyyibPay/FPX payment reminder for Order #${order.id} to ${order.email}.`);
+      showToast(`Payment link sent to ${order.email}.`);
+      renderLogs();
+    }
+
+    function restoreOrder(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = 'Awaiting Payment';
+      order.adjNo = 'Pending Payment';
+      logActivity('Ruzaini', `Restored cancelled Order #${order.id} to Awaiting Payment.`);
+      showToast(`Order #${order.id} restored to queue.`);
+      renderAll();
+    }
+
+    function resetTempPassword(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      u.active = true;
+      u.tempPass = 'EST-' + Math.floor(1000 + Math.random() * 9000);
+      logActivity('Ruzaini', `Issued temporary password ${u.tempPass} for ${u.name}.`);
+      showToast(`New temp password for ${u.name}: ${u.tempPass}`);
+      renderAll();
+    }
+
+    function saveSettings() {
+      state.settings.serviceFee = document.getElementById('settingServiceFee').value.trim() || '20.00';
+      state.settings.adminName = document.getElementById('settingAdminName').value.trim() || 'Ruzaini';
+      state.settings.orgName = document.getElementById('settingOrgName').value.trim() || 'Super Admin · Distro Empire';
+      logActivity('Ruzaini', `Updated workspace settings (Service fee RM ${state.settings.serviceFee}).`);
+      showToast('Settings saved successfully.');
+      renderAll();
+    }
+
+    function openCustomerPortal() {
+      window.open('index-1.html', '_blank');
+    }
+
+    /* ---------------- Order Details Modal & 6-Step Tracker ---------------- */
+    function openOrderModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      state.selectedOrderId = orderId;
+      state.modalStatusValue = o.status;
+      state.modalTab = 'progress';
+
+      document.getElementById('modalOrderBadge').textContent = `#${o.id}`;
+      document.getElementById('modalOrderTitle').textContent = `${o.doc} (RM ${o.total.toFixed(2)})`;
+      document.getElementById('modalOrderSub').textContent = `${o.customer} · ${o.email} · ${o.repeat ? 'Repeat Account' : '1st-Time Customer'}`;
+      document.getElementById('modalAdjInput').value = o.adjNo;
+      document.getElementById('docPreviewName').textContent = o.file;
+      document.getElementById('docBreakdownText').textContent = `Stamp Duty RM ${o.duty.toFixed(2)} + Service Fee RM ${o.fee.toFixed(2)} = RM ${o.total.toFixed(2)}`;
+      document.getElementById('modalNoteInput').value = o.note || '';
+
+      const markBtn = document.getElementById('modalMarkPaidBtn');
+      markBtn.style.display = o.paid ? 'none' : 'inline-flex';
+
+      switchModalTab('progress');
+      renderModalSteps(o);
+      renderModalStatusDd();
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function renderModalSteps(o) {
+      let currentIdx = 0;
+      if (o.paid) currentIdx = 2;
+      if (o.status === 'Sent to LHDN') currentIdx = 3;
+      if (o.status === 'Completed') currentIdx = 4;
+      if (o.status === 'Incomplete Document') currentIdx = 5;
+
+      document.getElementById('modalStepsTrack').innerHTML = STATUS_STEPS.map((label, idx) => {
+        const cls = idx < currentIdx ? 'done' : idx === currentIdx ? 'current' : '';
+        return `
+          <div class="step-node ${cls}">
+            <div class="step-num">${idx + 1}</div>
+            <div class="step-lbl">${label}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderModalStatusDd() {
+      renderCustomDropdown('modalStatusDd', ALL_STATUSES.map(s => ({ value: s, label: s })), state.modalStatusValue, val => {
+        state.modalStatusValue = val;
+        renderModalStatusDd();
+      });
+    }
+
+    function switchModalTab(tab) {
+      state.modalTab = tab;
+      document.querySelectorAll('.modal-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      document.getElementById('tab-progress').style.display = tab === 'progress' ? 'block' : 'none';
+      document.getElementById('tab-document').style.display = tab === 'document' ? 'block' : 'none';
+      document.getElementById('tab-note').style.display = tab === 'note' ? 'block' : 'none';
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('open');
+      state.selectedOrderId = null;
+    }
+
+    function saveOrderModal() {
+      const o = state.orders.find(x => x.id === state.selectedOrderId);
+      if (!o) return;
+      o.status = state.modalStatusValue;
+      o.adjNo = document.getElementById('modalAdjInput').value.trim() || o.adjNo;
+      o.note = document.getElementById('modalNoteInput').value.trim();
+      logActivity('Ruzaini', `Updated Order #${o.id} status to "${o.status}" (${o.adjNo}).`);
+      showToast(`Order #${o.id} updated.`);
+      closeOrderModal();
+      renderAll();
+    }
+
+    function modalMarkPaid() {
+      const id = state.selectedOrderId;
+      closeOrderModal();
+      if (id) markOrderPaid(id);
+    }
+
+    function modalFlagIncomplete() {
+      const id = state.selectedOrderId;
+      closeOrderModal();
+      if (id) flagOrderIncomplete(id);
+    }
+
+    function modalDeleteOrder() {
+      const id = state.selectedOrderId;
+      closeOrderModal();
+      if (id) deleteOrder(id);
+    }
+
+    /* ---------------- Simulate New Order Modal ---------------- */
+    function openSimulateModal() {
+      renderSimulateDropdowns();
+      document.getElementById('simModal').classList.add('open');
+    }
+
+    function closeSimulateModal() {
+      document.getElementById('simModal').classList.remove('open');
+    }
+
+    function renderSimulateDropdowns() {
+      renderCustomDropdown('simDocDd', [
+        { value: 'Tenancy Agreement (RM 80.00)', label: 'Tenancy Agreement (RM 80.00)' },
+        { value: 'Service Agreement (RM 30.00)', label: 'Service Agreement (RM 30.00)' },
+        { value: 'Loan Agreement (RM 55.00)', label: 'Loan Agreement (RM 55.00)' },
+        { value: 'NDA Agreement (RM 30.00)', label: 'NDA Agreement (RM 30.00)' }
+      ], state.simDocValue, v => {
+        state.simDocValue = v;
+        renderSimulateDropdowns();
+      });
+
+      renderCustomDropdown('simPayDd', [
+        { value: 'paid', label: 'Paid (FPX Verified)' },
+        { value: 'unpaid', label: 'Unpaid (Pending)' }
+      ], state.simPayValue, v => {
+        state.simPayValue = v;
+        renderSimulateDropdowns();
+      });
+
+      renderCustomDropdown('simRepeatDd', [
+        { value: 'first', label: '1st-Time Customer' },
+        { value: 'repeat', label: 'Repeat Account' }
+      ], state.simRepeatValue, v => {
+        state.simRepeatValue = v;
+        renderSimulateDropdowns();
+      });
+    }
+
+    function submitSimulatedOrder() {
+      const name = document.getElementById('simName').value.trim() || 'Guest Customer';
+      const email = document.getElementById('simEmail').value.trim() || 'customer@example.my';
+      const isPaid = state.simPayValue === 'paid';
+      const isRepeat = state.simRepeatValue === 'repeat';
+
+      let doc = 'Tenancy Agreement', duty = 60, fee = Number(state.settings.serviceFee) || 20;
+      if (state.simDocValue.includes('Service')) { doc = 'Service Agreement'; duty = 10; }
+      if (state.simDocValue.includes('Loan')) { doc = 'Loan Agreement'; duty = 35; }
+      if (state.simDocValue.includes('NDA')) { doc = 'NDA Agreement'; duty = 10; }
+
+      const newId = Math.max(895, ...state.orders.map(o => o.id)) + 1;
+      const newOrder = {
+        id: newId,
+        customer: name,
+        email,
+        doc,
+        duty,
+        fee,
+        total: duty + fee,
+        paid: isPaid,
+        repeat: isRepeat,
+        status: isPaid ? 'New' : 'Awaiting Payment',
+        adjNo: isPaid ? 'Pending LHDN' : 'Not Issued',
+        file: doc.toLowerCase().replace(/\s+/g, '_') + '.pdf',
+        note: isPaid ? 'Simulated verified order.' : (isRepeat ? '2nd unpaid order kept open.' : '1st-time unpaid (24h countdown active).')
+      };
+
+      state.orders.unshift(newOrder);
+      closeSimulateModal();
+
+      if (isPaid && !state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        const pass = 'EST-' + Math.floor(1000 + Math.random() * 9000);
+        state.users.unshift({ id: Date.now(), name, email, ordersCount: 1, origin: '1st Paid Auto-Created', active: true, tempPass: pass });
+        logActivity('System', `Simulated Order #${newId} paid. Created account ${name} (${pass}).`);
+        showToast(`Order #${newId} created & user account provisioned (${pass}).`);
+      } else {
+        logActivity('System', `Simulated Order #${newId} (${doc}, ${isPaid ? 'Paid' : 'Unpaid'}).`);
+        showToast(`Order #${newId} added to workspace.`);
+      }
+
+      renderAll();
+    }
+
+    /* ---------------- Global Search Dropdown ---------------- */
+    const searchInput = document.getElementById('globalSearchInput');
+    const searchDrop = document.getElementById('globalSearchDropdown');
+
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        searchDrop.classList.remove('open');
+        return;
+      }
+
+      const matchedOrders = state.orders.filter(o =>
+        String(o.id).includes(q) || o.customer.toLowerCase().includes(q) || o.doc.toLowerCase().includes(q) || o.status.toLowerCase().includes(q)
+      ).slice(0, 3);
+
+      const matchedUsers = state.users.filter(u =>
+        u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)
+      ).slice(0, 2);
+
+      const matchedInvoices = state.orders.filter(o =>
+        o.paid && (`inv-2026-${o.id}`.includes(q) || o.adjNo.toLowerCase().includes(q) || o.customer.toLowerCase().includes(q))
+      ).slice(0, 2);
+
+      const matchedRates = state.rates.filter(r =>
+        r.doc.toLowerCase().includes(q) || r.mode.toLowerCase().includes(q)
+      ).slice(0, 2);
+
+      const matchedLogs = state.logs.filter(l =>
+        l.text.toLowerCase().includes(q) || l.actor.toLowerCase().includes(q)
+      ).slice(0, 2);
+
+      let html = '';
+
+      if (matchedOrders.length) {
+        html += `<div class="sd-group-label">Orders</div>`;
+        html += matchedOrders.map(o => `
+          <button class="sd-item" onclick="selectSearchOrder(${o.id})">
+            <div>
+              <div class="sd-title">#${o.id} &middot; ${escapeHtml(o.doc)}</div>
+              <div class="sd-sub">${escapeHtml(o.customer)} &middot; RM ${o.total.toFixed(2)}</div>
+            </div>
+            <span class="sd-tag">${escapeHtml(o.status)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedUsers.length) {
+        html += `<div class="sd-group-label">Active Users</div>`;
+        html += matchedUsers.map(u => `
+          <button class="sd-item" onclick="selectSearchView('users')">
+            <div>
+              <div class="sd-title">${escapeHtml(u.name)}</div>
+              <div class="sd-sub">${escapeHtml(u.email)}</div>
+            </div>
+            <span class="sd-tag">${u.active ? 'Active' : 'Reset'}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedInvoices.length) {
+        html += `<div class="sd-group-label">e-Invoices</div>`;
+        html += matchedInvoices.map(o => `
+          <button class="sd-item" onclick="selectSearchView('invoices')">
+            <div>
+              <div class="sd-title">INV-2026-${o.id}</div>
+              <div class="sd-sub">${escapeHtml(o.adjNo)} &middot; ${escapeHtml(o.customer)}</div>
+            </div>
+            <span class="sd-tag">RM ${o.total.toFixed(2)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedRates.length) {
+        html += `<div class="sd-group-label">Duty Rates</div>`;
+        html += matchedRates.map(r => `
+          <button class="sd-item" onclick="selectSearchView('rates')">
+            <div>
+              <div class="sd-title">${escapeHtml(r.doc)}</div>
+              <div class="sd-sub">${escapeHtml(r.mode)}</div>
+            </div>
+            <span class="sd-tag">RM ${(r.duty + r.fee).toFixed(2)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (matchedLogs.length) {
+        html += `<div class="sd-group-label">Activity Log</div>`;
+        html += matchedLogs.map(l => `
+          <button class="sd-item" onclick="selectSearchView('logs')">
+            <div>
+              <div class="sd-title">${escapeHtml(l.actor)} &middot; ${escapeHtml(l.time)}</div>
+              <div class="sd-sub">${escapeHtml(l.text)}</div>
+            </div>
+            <span class="sd-tag">Log</span>
+          </button>
+        `).join('');
+      }
+
+      if (!html) {
+        html = `<div style="padding:18px;text-align:center;color:var(--ink-2);font-size:12.5px;">No matching records found for "${escapeHtml(query)}".</div>`;
+      }
+
+      searchDrop.innerHTML = html;
+      searchDrop.classList.add('open');
+    }
+
+    function selectSearchOrder(id) {
+      searchDrop.classList.remove('open');
+      openOrderModal(id);
+    }
+
+    function selectSearchView(v) {
+      searchDrop.classList.remove('open');
+      switchView(v);
+    }
+
+    searchInput.addEventListener('input', e => handleGlobalSearch(e.target.value));
+    searchInput.addEventListener('click', e => {
+      e.stopPropagation();
+      if (searchInput.value.trim()) handleGlobalSearch(searchInput.value);
+    });
+    searchDrop.addEventListener('click', e => e.stopPropagation());
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        searchDrop.classList.remove('open');
+        closeOrderModal();
+        closeSimulateModal();
+      }
+    });
+
+    /* ---------------- Boot ---------------- */
+    applyTheme(state.theme);
+    renderAll();
+  </script>
+</body>
+</html>
